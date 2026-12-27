@@ -9,8 +9,8 @@ android {
         applicationId 'com.redu.downloader'
         minSdk 26
         targetSdk 34
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
     }
     // একই key দিয়ে সই করতে চাইলে REDU_DEBUG_KEYSTORE env-এ keystore-এর পথ দাও
     // (keystore কখনো repo-তে তোলা হয় না)। না দিলে সাধারণ debug key চলবে।

@@ -8,7 +8,8 @@
 
 ফোনে বসানোর আসল Android অ্যাপ (Kotlin, বাংলা UI)। **বটে যাওয়া লাগবে না — অ্যাপের ভেতরেই ডাউনলোড হয়।**
 
-- **v1.2 নতুন:** ছবির মতো নতুন ডিজাইন — মানের কার্ড (১০৮০/৭২০/৪৮০/৩৬০), MP3 কার্ড (৩২০/১২৮ kbps), সাম্প্রতিক ডাউনলোড, নিচে হোম/ডাউনলোড/ইতিহাস/সেটিংস নেভিগেশন (সব পর্দা সত্যি কাজ করে)। YouTube 403 ঠিক: video-only stream-ও নেওয়া হয়, শব্দ+ভিডিও জোড়া লাগিয়ে (mux) এক MP4, Range chunk ডাউনলোড, client-এর সঙ্গে মিলিয়ে User-Agent, 403 হলে fresh URL নিয়ে অন্য পথে retry।
+- **v1.3 নতুন:** নাম লিখলেই খোঁজা ফাস্ট (লিখতে লিখতেই ফল, cache), **প্লেলিস্ট ডাউনলোড** (সব ভিডিও/গান একে একে, অগ্রগতি, বিরতি/থামানো, একবারে সর্বোচ্চ ৫০টা), **ছবি/থাম্বনেইল** সর্বোচ্চ মানে, **সাবটাইটেল (.srt, বাংলা আগে)**, **ভিডিও অংশ কাটা** (শুরু-শেষ সময়), **GIF** (সর্বোচ্চ ১০ সেকেন্ড), **রিংটোন** (গানের অংশ + fade), **বিরতি/আবার শুরু**, **লাইন (queue)** — একসঙ্গে কয়টা নামবে সেটিংসে, **ফাস্ট ডাউনলোড** (সমান্তরাল chunk), উন্নত সেটিংস (গতি, একসঙ্গে কয়টা, শুধু Wi-Fi, মান পছন্দ, থিম: গাঢ় সবুজ/কালো/হালকা), বড় নিচের বোতাম + ডাউনলোড ব্যাজ।
+- **v1.2:** ছবির মতো নতুন ডিজাইন — মানের কার্ড (১০৮০/৭২০/৪৮০/৩৬০), MP3 কার্ড (৩২০/১২৮ kbps), সাম্প্রতিক ডাউনলোড, নিচে হোম/ডাউনলোড/ইতিহাস/সেটিংস নেভিগেশন (সব পর্দা সত্যি কাজ করে)। YouTube 403 ঠিক: video-only stream-ও নেওয়া হয়, শব্দ+ভিডিও জোড়া লাগিয়ে (mux) এক MP4, Range chunk ডাউনলোড, client-এর সঙ্গে মিলিয়ে User-Agent, 403 হলে fresh URL নিয়ে অন্য পথে retry।
 - **v1.1:** ভিডিও আগে, গান পরে।
 - **নাম খুঁজে ডাউনলোড:** গান/ভিডিওর নাম লিখলে YouTube ফলাফল আসে, বেছে নিলেই ডাউনলোড।
 - **Facebook/TikTok/Instagram** লিংক চেষ্টা করা হয় — পাবলিক ভিডিও হলে কখনো চলে, প্রাইভেট/লগইন লাগলে চলবে না।
@@ -18,13 +19,13 @@
 - ফাইল যাবে **Downloads/REDU Downloader** ফোল্ডারে।
 - ডাউনলোড ইঞ্জিন: ওপেন সোর্স [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) (JitPack)।
 
-**APK:** GitHub Release-এ পাওয়া যাবে — [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) (v1.2)।
+**APK:** GitHub Release-এ পাওয়া যাবে — [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) (v1.3)।
 
 - বসানোর সময় ফোন **"unknown sources" / অজানা উৎস** থেকে বসানোর অনুমতি চাইতে পারে — অনুমতি দিলেই বসবে।
 - এটা **debug-signed** APK, **Play Store-এ নেই**।
 - সোর্স: [`android/`](android/) — GitHub Actions workflow (`.github/workflows/build.yml`) push-এ APK build করে Release-এ তোলে।
 
-সৎ সীমা (অ্যাপ): **YouTube + সরাসরি ফাইল** সবচেয়ে ভালো চলে; Facebook/TikTok/Instagram শুধু পাবলিক ভিডিওতে কখনো চলে, প্রাইভেট/লগইন লাগলে চলবে না। সব সাইট চলবে না। YouTube মাঝে মাঝে বাধা দিতে পারে। 1080p+ সাধারণত শব্দ ছাড়া (আলাদা audio জোড়া লাগে, অ্যাপ mux করে না) — শব্দসহ সর্বোচ্চ মান অ্যাপেই লিখে দেওয়া থাকে। প্রাইভেট ভিডিও নামানো যায় না।
+সৎ সীমা (অ্যাপ): **YouTube + সরাসরি ফাইল** সবচেয়ে ভালো চলে; Facebook/TikTok/Instagram শুধু পাবলিক ভিডিওতে কখনো চলে, প্রাইভেট/লগইন লাগলে চলবে না। সব সাইট চলবে না। YouTube মাঝে মাঝে বাধা দিতে পারে। অংশ কাটা/GIF-এর জন্য পুরো ভিডিও নামিয়ে ফোনেই কাটা হয় (অংশটুকু আলাদা নামানো যায় না), কাটার শুরু কাছের keyframe থেকে আসতে পারে বলে কয়েক সেকেন্ড এদিক-ওদিক হতে পারে। সাবটাইটেল শুধু ভিডিওতে থাকলেই পাওয়া যাবে; অটো সাবটাইটেলে ভুল থাকতে পারে। রিংটোন WAV ফাইল হিসেবে নামে, ফোনের সেটিংস থেকে বসাতে হয়। প্রাইভেট ভিডিও/প্লেলিস্ট নামানো যায় না।
 
 ## কীভাবে ব্যবহার করবে (বাংলা)
 
@@ -75,7 +76,7 @@ GitHub Pages, Netlify, Vercel — যেকোনো স্ট্যাটিক
 
 ### Android app (APK) — native
 
-A real native Android app (Kotlin, Bengali UI) that downloads **inside the app** — no bot needed. Paste a YouTube link and pick quality (progressive video with audio, higher resolutions without audio, or audio-only), or paste a direct file link. Progress %, cancel button, history, paste button, and share-intent support. Files go to **Downloads/REDU Downloader**. Engine: open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). APK on the [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) page (v1.2); debug-signed, not on the Play Store, installing may require allowing "unknown sources". v1.2: picture-matched design, quality cards (1080/720/480/360), MP3 card, bottom navigation (Home/Downloads/History/Settings), YouTube 403 fix (video-only streams, mux audio+video, Range-chunk download, client-matched User-Agent, retry with fresh URL). v1.1: video-first big buttons (720p with audio / max quality / song), search by name on YouTube, Facebook/TikTok/Instagram attempted for public videos only, history open/re-download, dark green + gold design. Honest limits: YouTube + direct files work best, social sites only sometimes (public videos), YouTube may sometimes block, 1080p+ is usually video-only (no muxing), private videos cannot be downloaded.
+A real native Android app (Kotlin, Bengali UI) that downloads **inside the app** — no bot needed. Paste a YouTube link and pick quality (progressive video with audio, higher resolutions without audio, or audio-only), or paste a direct file link. Progress %, cancel button, history, paste button, and share-intent support. Files go to **Downloads/REDU Downloader**. Engine: open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). APK on the [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) page (v1.3); debug-signed, not on the Play Store, installing may require allowing "unknown sources". v1.3: fast search-as-you-type with cache, playlist download (one by one, pause/stop, max 50), best-quality thumbnail/image, subtitles (.srt, Bengali first), clip cutting by start/end time, GIF (max 10s), ringtone with fade, pause/resume, download queue (concurrency in settings), fast parallel-chunk download, better settings (speed, concurrency, Wi-Fi only, quality preference, dark/black/light theme), bigger bottom nav with download badge. v1.2: picture-matched design, quality cards (1080/720/480/360), MP3 card, bottom navigation (Home/Downloads/History/Settings), YouTube 403 fix (video-only streams, mux audio+video, Range-chunk download, client-matched User-Agent, retry with fresh URL). v1.1: video-first big buttons (720p with audio / max quality / song), search by name on YouTube, Facebook/TikTok/Instagram attempted for public videos only, history open/re-download, dark green + gold design. Honest limits: YouTube + direct files work best, social sites only sometimes (public videos), YouTube may sometimes block, clips/GIF download the full video first then cut on the phone (start may snap to a keyframe), subtitles only when the video has them, ringtone is a WAV file set from phone settings, private videos/playlists cannot be downloaded.
 
 ### How to use
 
