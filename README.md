@@ -8,7 +8,8 @@
 
 ফোনে বসানোর আসল Android অ্যাপ (Kotlin, বাংলা UI)। **বটে যাওয়া লাগবে না — অ্যাপের ভেতরেই ডাউনলোড হয়।**
 
-- **v1.1 নতুন:** ভিডিও আগে, গান পরে। বড় বোতাম — 🎬 ভিডিও ৭২০p (শব্দসহ), 🏆 সর্বোচ্চ মান, 🎵 গান — এক চাপেই ডাউনলোড; বিস্তারিত মান "আরও মান দেখাও"-তে।
+- **v1.2 নতুন:** ছবির মতো নতুন ডিজাইন — মানের কার্ড (১০৮০/৭২০/৪৮০/৩৬০), MP3 কার্ড (৩২০/১২৮ kbps), সাম্প্রতিক ডাউনলোড, নিচে হোম/ডাউনলোড/ইতিহাস/সেটিংস নেভিগেশন (সব পর্দা সত্যি কাজ করে)। YouTube 403 ঠিক: video-only stream-ও নেওয়া হয়, শব্দ+ভিডিও জোড়া লাগিয়ে (mux) এক MP4, Range chunk ডাউনলোড, client-এর সঙ্গে মিলিয়ে User-Agent, 403 হলে fresh URL নিয়ে অন্য পথে retry।
+- **v1.1:** ভিডিও আগে, গান পরে।
 - **নাম খুঁজে ডাউনলোড:** গান/ভিডিওর নাম লিখলে YouTube ফলাফল আসে, বেছে নিলেই ডাউনলোড।
 - **Facebook/TikTok/Instagram** লিংক চেষ্টা করা হয় — পাবলিক ভিডিও হলে কখনো চলে, প্রাইভেট/লগইন লাগলে চলবে না।
 - গাঢ় সবুজ + সোনালি প্রফেশনাল ডিজাইন, থাম্বনেইল + নাম সুন্দর কার্ডে।
@@ -17,7 +18,7 @@
 - ফাইল যাবে **Downloads/REDU Downloader** ফোল্ডারে।
 - ডাউনলোড ইঞ্জিন: ওপেন সোর্স [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) (JitPack)।
 
-**APK:** GitHub Release-এ পাওয়া যাবে — [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) (v1.1)।
+**APK:** GitHub Release-এ পাওয়া যাবে — [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) (v1.2)।
 
 - বসানোর সময় ফোন **"unknown sources" / অজানা উৎস** থেকে বসানোর অনুমতি চাইতে পারে — অনুমতি দিলেই বসবে।
 - এটা **debug-signed** APK, **Play Store-এ নেই**।
@@ -74,7 +75,7 @@ GitHub Pages, Netlify, Vercel — যেকোনো স্ট্যাটিক
 
 ### Android app (APK) — native
 
-A real native Android app (Kotlin, Bengali UI) that downloads **inside the app** — no bot needed. Paste a YouTube link and pick quality (progressive video with audio, higher resolutions without audio, or audio-only), or paste a direct file link. Progress %, cancel button, history, paste button, and share-intent support. Files go to **Downloads/REDU Downloader**. Engine: open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). APK on the [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) page (v1.1); debug-signed, not on the Play Store, installing may require allowing "unknown sources". v1.1: video-first big buttons (720p with audio / max quality / song), search by name on YouTube, Facebook/TikTok/Instagram attempted for public videos only, history open/re-download, dark green + gold design. Honest limits: YouTube + direct files work best, social sites only sometimes (public videos), YouTube may sometimes block, 1080p+ is usually video-only (no muxing), private videos cannot be downloaded.
+A real native Android app (Kotlin, Bengali UI) that downloads **inside the app** — no bot needed. Paste a YouTube link and pick quality (progressive video with audio, higher resolutions without audio, or audio-only), or paste a direct file link. Progress %, cancel button, history, paste button, and share-intent support. Files go to **Downloads/REDU Downloader**. Engine: open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). APK on the [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) page (v1.2); debug-signed, not on the Play Store, installing may require allowing "unknown sources". v1.2: picture-matched design, quality cards (1080/720/480/360), MP3 card, bottom navigation (Home/Downloads/History/Settings), YouTube 403 fix (video-only streams, mux audio+video, Range-chunk download, client-matched User-Agent, retry with fresh URL). v1.1: video-first big buttons (720p with audio / max quality / song), search by name on YouTube, Facebook/TikTok/Instagram attempted for public videos only, history open/re-download, dark green + gold design. Honest limits: YouTube + direct files work best, social sites only sometimes (public videos), YouTube may sometimes block, 1080p+ is usually video-only (no muxing), private videos cannot be downloaded.
 
 ### How to use
 
