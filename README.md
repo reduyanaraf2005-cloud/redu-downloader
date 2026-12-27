@@ -4,6 +4,16 @@
 
 > A one-file, open-source web app (in Bengali) for downloading video, audio and images via a Telegram bot. Direct file links download right in the browser.
 
+## 📱 Android অ্যাপ (APK)
+
+ফোনে বসানোর আসল Android অ্যাপও আছে — একই বাংলা অ্যাপ, WebView-তে চলে, বাইরের লিংক (Telegram বট) আসল অ্যাপে খোলে, সরাসরি ফাইলের লিংক ফোনের DownloadManager দিয়ে নামে।
+
+**[⬇️ APK ডাউনলোড করো (v1.0)](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases/download/v1.0/REDU-Downloader-v1.0.apk)**
+
+- বসানোর সময় ফোন **"unknown sources" / অজানা উৎস** থেকে বসানোর অনুমতি চাইতে পারে — অনুমতি দিলেই বসবে।
+- এটা **debug-signed** APK, **Play Store-এ নেই**।
+- সোর্স: [`android/`](android/) — GitHub Actions (`.github/workflows/build.yml`) প্রতিটি push-এ APK build করে Release-এ তোলে।
+
 ## কীভাবে ব্যবহার করবে (বাংলা)
 
 1. `index.html` ফাইলটা ব্রাউজারে খোলো (অথবা যেখানে হোস্ট করা আছে সেই লিংকে যাও)।
@@ -50,6 +60,10 @@ GitHub Pages, Netlify, Vercel — যেকোনো স্ট্যাটিক
 ## English
 
 **REDU Downloader** is a free, open-source, single-file web app (UI in Bengali, phone-first) for downloading video, audio and images.
+
+### Android app (APK)
+
+A real installable Android app (same Bengali UI in a WebView; external links open in the real app/browser, direct file links download via Android's DownloadManager): **[Download APK v1.0](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases/download/v1.0/REDU-Downloader-v1.0.apk)**. It is debug-signed, not on the Play Store, and installing may require allowing "unknown sources". Source is in [`android/`](android/), built by GitHub Actions on every push.
 
 ### How to use
 

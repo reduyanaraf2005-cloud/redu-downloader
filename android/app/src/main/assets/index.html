@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07130d">
+<meta name="description" content="REDU Downloader — লিংক বসাও, ভিডিও/গান/ছবি বাছো, Telegram বট দিয়ে ডাউনলোড করো। সরাসরি ফাইলের লিংক ব্রাউজারেই নামে। ওপেন সোর্স, ফ্রি।">
+<meta property="og:title" content="REDU Downloader">
+<meta property="og:description" content="লিংক দিলেই ডাউনলোড — ভিডিও, গান, ছবি। ওপেন সোর্স ও ফ্রি।">
+<meta property="og:type" content="website">
+<title>REDU Downloader — লিংক দিলেই ডাউনলোড</title>
+<link rel="icon" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#07130d;--bg2:#0a1c11;--card:#0e2016;--card2:#132b1d;--line:#1e3d2a;
+  --txt:#f2f7f3;--mut:#9db8a8;--grn:#22c55e;--grn2:#16a34a;--gold:#f5c542;
+  --danger-bg:#3a1414;--danger-line:#7f1d1d;--danger-txt:#fecaca;
+  --r:18px;--shadow:0 10px 30px rgba(0,0,0,.38);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;
+  background:radial-gradient(640px 320px at 50% -90px,rgba(20,83,45,.45),transparent),var(--bg);
+  color:var(--txt);min-height:100dvh;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 104px}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Header */
+header{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
+header img{width:60px;height:60px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.5);flex:none}
+header h1{font-size:24px;margin:0;letter-spacing:.2px;line-height:1.2}
+header h1 span{color:var(--gold)}
+header p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.badge{margin-left:auto;flex:none;background:#0f2e1a;border:1px solid #166534;color:#bbf7d0;
+  border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+
+/* Cards & forms */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+label.lbl{font-size:13px;color:var(--mut);display:block;margin-bottom:9px;font-weight:700}
+.row{display:flex;gap:8px}
+.input-wrap{position:relative;flex:1;min-width:0}
+input[type=url]{width:100%;background:#081a10;border:1px solid var(--line);border-radius:14px;
+  color:var(--txt);padding:14px 42px 14px 14px;font-size:15px;outline:none;font-family:inherit}
+input[type=url]:focus{border-color:var(--grn)}
+input[type=url]::placeholder{color:#5f7a68}
+.clear-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;
+  border:0;border-radius:10px;background:#1a3524;color:var(--mut);font-size:16px;cursor:pointer;display:none}
+.clear-btn.show{display:block}
+.btn{border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn-paste{background:#1a3524;color:var(--txt);border:1px solid var(--line);flex:none}
+.btn-paste:hover{border-color:var(--grn)}
+.hint{font-size:12.5px;color:var(--mut);margin:9px 2px 0;min-height:18px}
+.hint b{color:var(--gold)}
+
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button,.chips button{background:#081a10;border:1px solid var(--line);color:var(--mut);
+  border-radius:14px;padding:13px 4px;font-size:15px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:all .15s}
+.seg button svg{width:19px;height:19px;flex:none}
+.seg button:hover,.chips button:hover{border-color:var(--grn);color:var(--txt)}
+.seg button.on,.chips button.on{background:var(--grn);border-color:var(--grn);color:#04150a}
+
+.big{width:100%;background:linear-gradient(180deg,#2ee06f,var(--grn2));color:#04150a;
+  font-size:18px;padding:17px;border-radius:16px;box-shadow:0 10px 24px rgba(22,163,74,.35)}
+.big:hover{filter:brightness(1.06)}
+.big svg{width:22px;height:22px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 9px;text-align:center}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--grn);color:#04150a;font-weight:800;font-size:13px;margin-bottom:6px}
+.step p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.55}
+.step p b{color:var(--txt);display:block;font-size:13px}
+
+/* Honest limit */
+.limit{border-color:#6b5410;background:linear-gradient(180deg,#241c08,#171204)}
+.limit h2{font-size:15.5px;margin:0 0 8px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.limit h2 svg{width:19px;height:19px;flex:none}
+.limit ul{margin:0;padding-left:19px;color:#e8dcc0;font-size:13.5px;line-height:1.75}
+.limit b{color:#fff}
+.limit a{color:var(--gold);font-weight:700}
+
+.note{font-size:13px;color:var(--mut);line-height:1.7;margin:12px 2px 0}
+.note b{color:var(--gold)}
+.msg{display:none;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px;line-height:1.65}
+.msg.err{display:block;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger-txt)}
+.msg.ok{display:block;background:#0f2e1a;border:1px solid #166534;color:#bbf7d0}
+
+h2.sec{font-size:18px;margin:4px 2px 12px;display:flex;align-items:center;gap:9px}
+h2.sec svg{width:21px;height:21px;color:var(--grn)}
+
+/* History */
+.hist-item{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px;margin-bottom:10px}
+.hist-item .ic{width:40px;height:40px;flex:none;border-radius:12px;background:#081a10;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--grn)}
+.hist-item .ic svg{width:20px;height:20px}
+.hist-item .t{flex:1;min-width:0}
+.hist-item .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.hist-item .t small{color:var(--mut);font-size:12px}
+.hist-item .acts{display:flex;gap:6px;flex:none}
+.hist-item .acts button{background:#1a3524;color:var(--txt);border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;font-weight:700;cursor:pointer;font-size:13px}
+.hist-item .acts button.del{color:var(--danger-txt);padding:9px 10px}
+.empty{color:var(--mut);text-align:center;padding:34px 12px;font-size:14.5px;line-height:1.8;
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Settings */
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.setrow:last-child{border:0}
+.setrow small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+select{background:#081a10;color:var(--txt);border:1px solid var(--line);border-radius:10px;
+  padding:9px;font-family:inherit;font-weight:700;font-size:14px}
+.switch{position:relative;width:52px;height:30px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;background:#1a3524;border:1px solid var(--line);
+  border-radius:99px;transition:.2s}
+.switch .track::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;
+  border-radius:50%;background:var(--mut);transition:.2s}
+.switch input:checked + .track{background:var(--grn2);border-color:var(--grn)}
+.switch input:checked + .track::after{transform:translateX(22px);background:#fff}
+.switch input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+.danger{width:100%;background:var(--danger-bg);color:var(--danger-txt);border:1px solid var(--danger-line)}
+.bot-btn{width:100%;background:#1a3524;color:var(--txt);border:1px solid var(--line)}
+.bot-btn b{color:var(--gold)}
+
+.sites{display:flex;flex-wrap:wrap;gap:7px}
+.sites span{background:#081a10;border:1px solid var(--line);color:var(--mut);
+  border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600}
+footer{text-align:center;color:#5f7a68;font-size:12.5px;margin-top:20px;line-height:1.8}
+footer a{color:var(--mut)}
+
+/* Bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,28,17,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10}
+nav .in{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr 1fr;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--mut);font-size:12.5px;font-weight:700;
+  padding:7px 6px;cursor:pointer;border-radius:12px}
+nav button svg{display:block;width:22px;height:22px;margin:0 auto 3px}
+nav button.on{color:var(--grn);background:#0f2e1a}
+.view{display:none}.view.on{display:block;animation:f .2s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:360px){.badge{display:none}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="data:image/webp;base64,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" alt="REDU Downloader লোগো" width="60" height="60">
+  <div>
+    <h1>REDU <span>Downloader</span></h1>
+    <p>লিংক দিলেই ডাউনলোড</p>
+  </div>
+  <span class="badge">ওপেন সোর্স • ফ্রি</span>
+</header>
+
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+<!-- ===== হোম ===== -->
+<main class="view on" id="v-home">
+  <div class="card">
+    <label class="lbl" for="link">ভিডিও / গান / ছবির লিংক বসাও</label>
+    <div class="row">
+      <div class="input-wrap">
+        <input type="url" id="link" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
+        <button class="clear-btn" id="clearLink" type="button" aria-label="লিংক মুছো">✕</button>
+      </div>
+      <button class="btn btn-paste" id="paste" type="button">পেস্ট</button>
+    </div>
+    <p class="hint" id="linkHint">YouTube, Facebook, TikTok, Instagram — যেকোনো লিংক চলবে।</p>
+  </div>
+
+  <div class="card">
+    <label class="lbl">কী ডাউনলোড করবে?</label>
+    <div class="seg" id="kind" role="group" aria-label="ধরন বাছো">
+      <button type="button" data-k="video" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>
+        ভিডিও</button>
+      <button type="button" data-k="audio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        গান</button>
+      <button type="button" data-k="image" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+        ছবি</button>
+    </div>
+
+    <label class="lbl" style="margin-top:18px">মান বাছো</label>
+    <div class="chips" id="quality" role="group" aria-label="মান বাছো">
+      <button type="button" data-q="360" aria-pressed="false">৩৬০p</button>
+      <button type="button" data-q="720" aria-pressed="true">৭২০p</button>
+      <button type="button" data-q="1080" aria-pressed="false">১০৮০p</button>
+      <button type="button" data-q="2160" aria-pressed="false">4K</button>
+    </div>
+    <p class="hint">ধরন ও মান তোমার পছন্দ হিসেবে থাকে; বটে ফাইল বাছার সময় আবার নিশ্চিত করে নিও।</p>
+  </div>
+
+  <button class="btn big" id="go" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+    ডাউনলোড করো
+  </button>
+
+  <div class="steps" aria-label="কীভাবে কাজ করে">
+    <div class="step"><span class="n">১</span><p><b>লিংক বসাও</b>কপি করা লিংক পেস্ট করো</p></div>
+    <div class="step"><span class="n">২</span><p><b>ডাউনলোড চাপো</b>লিংক কপি হয়ে বট খুলবে</p></div>
+    <div class="step"><span class="n">৩</span><p><b>বটে পাঠাও</b>পেস্ট করে পাঠালেই ফাইল আসবে</p></div>
+  </div>
+
+  <div class="card limit">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      সৎ সীমা — আগে জেনে নাও
+    </h2>
+    <ul>
+      <li>এই ওয়েব-অ্যাপ <b>একা সরাসরি ডাউনলোড করতে পারে না</b> — YouTube, Facebook-এর মতো সাইট থেকে নামাতে সার্ভার লাগে, যা এই এক-ফাইলের অ্যাপে নেই।</li>
+      <li>তাই <b>ডাউনলোড বোতাম</b> লিংকটা কপি করে আমাদের Telegram বট <a href="https://t.me/redu_downloader_bot" target="_blank" rel="noopener">@redu_downloader_bot</a> খুলবে। সেখানে লিংকটা পেস্ট করে পাঠালেই ফাইল আসবে।</li>
+      <li><b>সরাসরি ফাইলের লিংক</b> হলে (mp4, mp3, zip, pdf ইত্যাদি) সেটা এই ব্রাউজারেই নামবে — বট লাগবে না।</li>
+      <li>প্রাইভেট ভিডিও/ছবি নামানো যায় না। নিজের বা অনুমতি আছে এমন কনটেন্টই নামাও।</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <label class="lbl">যেসব সাইটের লিংক বটে চলবে</label>
+    <div class="sites">
+      <span>YouTube</span><span>Facebook</span><span>Instagram</span><span>TikTok</span>
+      <span>X</span><span>Pinterest</span><span>Reddit</span><span>Vimeo</span>
+      <span>SoundCloud</span><span>আরও হাজারো</span>
+    </div>
+  </div>
+</main>
+
+<!-- ===== ইতিহাস ===== -->
+<section class="view" id="v-history">
+  <h2 class="sec">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+    ইতিহাস
+  </h2>
+  <div id="hist"></div>
+  <p class="note">ইতিহাস শুধু এই ফোন/ব্রাউজারেই থাকে (localStorage)। কোথাও পাঠানো হয় না।</p>
+</section>
+
+<!-- ===== সেটিংস ===== -->
+<section class="view" id="v-settings">
+  <h2 class="sec">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    সেটিংস
+  </h2>
+  <div class="card">
+    <div class="setrow">
+      <span>পছন্দের মান<small>অ্যাপ খুললেই এই মান বাছা থাকবে</small></span>
+      <select id="setQ" aria-label="পছন্দের মান">
+        <option value="360">৩৬০p</option><option value="720">৭২০p</option>
+        <option value="1080">১০৮০p</option><option value="2160">4K</option>
+      </select>
+    </div>
+    <div class="setrow">
+      <span>পছন্দের ধরন<small>অ্যাপ খুললেই এই ধরন বাছা থাকবে</small></span>
+      <select id="setKind" aria-label="পছন্দের ধরন">
+        <option value="video">ভিডিও</option><option value="audio">গান</option><option value="image">ছবি</option>
+      </select>
+    </div>
+    <div class="setrow">
+      <span>ইতিহাস রাখো<small>বন্ধ করলে নতুন লিংক ইতিহাসে যাবে না</small></span>
+      <label class="switch">
+        <input type="checkbox" id="setHist" checked aria-label="ইতিহাস রাখো">
+        <span class="track"></span>
+      </label>
+    </div>
+  </div>
+
+  <button class="btn bot-btn" id="openBot" type="button">Telegram বট খোলো — <b>@redu_downloader_bot</b></button>
+  <div style="height:10px"></div>
+  <button class="btn danger" id="clearHist" type="button">ইতিহাস মুছে ফেলো</button>
+
+  <p class="note">বটে আরও কাজ আছে: প্লেলিস্ট, অংশ কাটা, GIF, সাবটাইটেল, রিংটোন, অনুবাদ, আবহাওয়া, খবর, ক্রিকেট স্কোর। বটে <b>/help</b> লিখলেই সব পাবে।</p>
+
+  <footer>
+    REDU Downloader v1.0.0 • ওপেন সোর্স (MIT License)<br>
+    তৈরি করেছেন REDUYAN • কোনো টোকেন বা গোপন তথ্য এই অ্যাপে নেই
+  </footer>
+</section>
+</div>
+
+<nav aria-label="মূল মেনু"><div class="in">
+  <button type="button" data-v="home" class="on" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
+    হোম</button>
+  <button type="button" data-v="history" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+    ইতিহাস</button>
+  <button type="button" data-v="settings" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+    সেটিংস</button>
+</div></nav>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const BOT = "https://t.me/redu_downloader_bot";
+const LS = { q:"redu_downloader_quality", kind:"redu_downloader_kind",
+             hist:"redu_downloader_history", saveHist:"redu_downloader_save_history" };
+const KIND_LABEL = { video:"ভিডিও", audio:"গান", image:"ছবি" };
+const KIND_ICON = {
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>',
+  audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>'
+};
+/* সরাসরি ফাইলের এক্সটেনশন — এগুলো ব্রাউজারেই নামবে */
+const FILE_EXT = ["mp4","mkv","webm","mov","avi","mp3","m4a","wav","ogg","flac",
+  "jpg","jpeg","png","webp","gif","svg","pdf","zip","rar","7z","apk","docx","xlsx","pptx","txt","epub"];
+
+let kind = localStorage.getItem(LS.kind) || "video";
+let quality = localStorage.getItem(LS.q) || "720";
+if (!KIND_LABEL[kind]) kind = "video";
+if (!["360","720","1080","2160"].includes(quality)) quality = "720";
+
+let msgTimer;
+function show(text, ok) {
+  const m = $("#msg");
+  m.textContent = text;
+  m.className = "msg " + (ok ? "ok" : "err");
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { m.className = "msg"; }, 6000);
+  m.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+/* ---- ধরন ও মান ---- */
+function setKind(k) {
+  kind = k;
+  $$("#kind button").forEach(b => {
+    const on = b.dataset.k === k;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  $("#setKind").value = k;
+  localStorage.setItem(LS.kind, k);
+}
+function setQ(q) {
+  quality = q;
+  $$("#quality button").forEach(b => {
+    const on = b.dataset.q === q;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  $("#setQ").value = q;
+  localStorage.setItem(LS.q, q);
+}
+$$("#kind button").forEach(b => b.addEventListener("click", () => setKind(b.dataset.k)));
+$$("#quality button").forEach(b => b.addEventListener("click", () => setQ(b.dataset.q)));
+$("#setKind").addEventListener("change", e => setKind(e.target.value));
+$("#setQ").addEventListener("change", e => setQ(e.target.value));
+setKind(kind); setQ(quality);
+
+/* ---- ইতিহাস রাখার সেটিং ---- */
+const histToggle = $("#setHist");
+histToggle.checked = localStorage.getItem(LS.saveHist) !== "0";
+histToggle.addEventListener("change", () => {
+  localStorage.setItem(LS.saveHist, histToggle.checked ? "1" : "0");
+  show(histToggle.checked ? "ইতিহাস রাখা চালু হয়েছে ✅" : "ইতিহাস রাখা বন্ধ। আগের ইতিহাস সেটিংস থেকে মুছতে পারো।", true);
+});
+
+/* ---- পেজ বদল ---- */
+function goView(name) {
+  $$("nav button").forEach(b => {
+    const on = b.dataset.v === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
+  if (name === "history") renderHist();
+  window.scrollTo(0, 0);
+}
+$$("nav button").forEach(b => b.addEventListener("click", () => goView(b.dataset.v)));
+
+/* ---- লিংক যাচাই ---- */
+/* শেয়ার করা লেখার ভেতর থেকে আসল লিংকটা বের করে */
+function extractUrl(text) {
+  const m = String(text || "").match(/https?:\/\/[^\s<>"']+/i);
+  if (!m) return "";
+  return m[0].replace(/[)\]}>,।]+$/, "");
+}
+function parseUrl(text) {
+  const raw = extractUrl(text);
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) return null;
+    return u;
+  } catch (e) { return null; }
+}
+function isDirectFile(u) {
+  const ext = (u.pathname.split(".").pop() || "").toLowerCase();
+  return FILE_EXT.includes(ext);
+}
+const linkInput = $("#link"), linkHint = $("#linkHint"), clearBtn = $("#clearLink");
+function refreshHint() {
+  clearBtn.classList.toggle("show", !!linkInput.value);
+  const u = parseUrl(linkInput.value);
+  if (!linkInput.value.trim()) {
+    linkHint.textContent = "YouTube, Facebook, TikTok, Instagram — যেকোনো লিংক চলবে।";
+  } else if (!u) {
+    linkHint.innerHTML = "এটা ঠিক লিংক মনে হচ্ছে না। <b>https://</b> দিয়ে শুরু হওয়া লিংক বসাও।";
+  } else if (isDirectFile(u)) {
+    linkHint.innerHTML = "✅ <b>সরাসরি ফাইলের লিংক</b> — ডাউনলোড চাপলেই এই ব্রাউজারেই নামবে।";
+  } else {
+    linkHint.innerHTML = "✅ লিংক ঠিক আছে — ডাউনলোড চাপলে লিংক কপি হয়ে <b>Telegram বট</b> খুলবে, সেখানে পেস্ট করে পাঠাও।";
+  }
+}
+linkInput.addEventListener("input", refreshHint);
+linkInput.addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
+clearBtn.addEventListener("click", () => { linkInput.value = ""; refreshHint(); linkInput.focus(); });
+
+$("#paste").addEventListener("click", async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    const url = extractUrl(t);
+    if (url) { linkInput.value = url; refreshHint(); show("লিংক বসানো হয়েছে ✅ এবার ডাউনলোড চাপো।", true); }
+    else if (t && t.trim()) { linkInput.value = t.trim(); refreshHint(); show("পেস্ট হয়েছে, কিন্তু লিংক খুঁজে পেলাম না। ঠিক লিংকটা কপি করে আবার চেষ্টা করো।"); }
+    else show("কপি করা কিছু নেই। আগে লিংকটা কপি করো, তারপর পেস্ট চাপো।");
+  } catch (e) {
+    linkInput.focus();
+    show("পেস্ট করা গেল না। লিংকের জায়গায় চেপে ধরে Paste করো।");
+  }
+});
+
+/* ---- ইতিহাস (localStorage) ---- */
+function getHist() {
+  try { const h = JSON.parse(localStorage.getItem(LS.hist) || "[]"); return Array.isArray(h) ? h : []; }
+  catch (e) { return []; }
+}
+function addHist(url) {
+  if (!histToggle.checked) return;
+  const h = getHist().filter(x => x.url !== url);
+  h.unshift({ url, kind, quality, t: Date.now() });
+  localStorage.setItem(LS.hist, JSON.stringify(h.slice(0, 50)));
+}
+function renderHist() {
+  const h = getHist(), box = $("#hist");
+  box.innerHTML = "";
+  if (!h.length) {
+    box.innerHTML = '<div class="empty">ইতিহাস খালি।<br>প্রথম ডাউনলোড করলেই এখানে থাকবে।</div>';
+    return;
+  }
+  h.forEach(x => {
+    const d = document.createElement("div");
+    d.className = "hist-item";
+    const date = new Date(x.t).toLocaleDateString("bn-BD", { day:"numeric", month:"short", year:"numeric" });
+    const qLabel = x.quality === "2160" ? "4K" : (x.quality || "720") + "p";
+    d.innerHTML = '<span class="ic">' + (KIND_ICON[x.kind] || KIND_ICON.video) + '</span>' +
+      '<div class="t"><div></div><small>' + date + " • " + (KIND_LABEL[x.kind] || "ভিডিও") + " • " + qLabel + "</small></div>" +
+      '<div class="acts"><button type="button" class="again">আবার</button>' +
+      '<button type="button" class="del" aria-label="এই ইতিহাস মুছো">✕</button></div>';
+    d.querySelector(".t div").textContent = x.url;
+    d.querySelector(".again").addEventListener("click", () => {
+      linkInput.value = x.url;
+      if (KIND_LABEL[x.kind]) setKind(x.kind);
+      if (x.quality) setQ(String(x.quality));
+      refreshHint(); goView("home");
+      show("লিংক বসানো হয়েছে ✅ ডাউনলোড চাপো।", true);
+    });
+    d.querySelector(".del").addEventListener("click", () => {
+      localStorage.setItem(LS.hist, JSON.stringify(getHist().filter(y => y.url !== x.url)));
+      renderHist();
+    });
+    box.appendChild(d);
+  });
+}
+$("#clearHist").addEventListener("click", () => {
+  if (!getHist().length) { show("ইতিহাস আগেই খালি।", true); return; }
+  if (confirm("সব ইতিহাস মুছে ফেলবে?")) {
+    localStorage.removeItem(LS.hist);
+    show("ইতিহাস মোছা হয়েছে ✅", true);
+  }
+});
+
+/* ---- ডাউনলোড ---- */
+$("#go").addEventListener("click", () => {
+  const u = parseUrl(linkInput.value);
+  if (!u) {
+    show("আগে ঠিক লিংক বসাও। যেমন: https://youtu.be/…");
+    linkInput.focus();
+    return;
+  }
+  const url = u.href;
+  linkInput.value = url; refreshHint();
+  addHist(url);
+
+  if (isDirectFile(u)) {
+    /* সরাসরি ফাইল — ব্রাউজারেই নামবে */
+    const a = document.createElement("a");
+    a.href = url; a.download = ""; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    show("সরাসরি ফাইল নামানো শুরু হয়েছে ⬇️ না নামলে লিংকটা বটে পাঠাও।", true);
+    return;
+  }
+
+  /* ওয়েবসাইটের লিংক — সার্ভার ছাড়া সরাসরি হয় না, তাই বট।
+     লিংক কপি করে বট খোলা হয়; বটে পেস্ট করে পাঠাতে হয়। */
+  let copied = Promise.resolve(false);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    copied = navigator.clipboard.writeText(url).then(() => true).catch(() => false);
+  }
+  const win = window.open(BOT, "_blank", "noopener");
+  if (!win) location.href = BOT;
+  copied.then(ok => {
+    show(ok
+      ? "লিংক কপি হয়েছে ✅ বটে পেস্ট করে পাঠাও, ফাইল এসে যাবে।"
+      : "বট খুলেছে। লিংকটা কপি করে বটে পাঠাও: " + url, true);
+  });
+});
+$("#openBot").addEventListener("click", () => window.open(BOT, "_blank", "noopener"));
+
+refreshHint();
+</script>
+</body>
+</html>

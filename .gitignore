@@ -1,2 +1,9 @@
 # পরীক্ষার screenshot — repo-তে যাবে না
 screenshot.png
+
+# Android build output ও CI-তে বানানো আইকন (logo.webp.b64 থেকে তৈরি হয়)
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/res/mipmap-*/ic_launcher*.png
+*.apk
