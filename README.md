@@ -4,15 +4,23 @@
 
 > A one-file, open-source web app (in Bengali) for downloading video, audio and images via a Telegram bot. Direct file links download right in the browser.
 
-## 📱 Android অ্যাপ (APK)
+## 📱 Android অ্যাপ (APK) — আসল native অ্যাপ
 
-ফোনে বসানোর আসল Android অ্যাপও আছে — একই বাংলা অ্যাপ, WebView-তে চলে, বাইরের লিংক (Telegram বট) আসল অ্যাপে খোলে, সরাসরি ফাইলের লিংক ফোনের DownloadManager দিয়ে নামে।
+ফোনে বসানোর আসল Android অ্যাপ (Kotlin, বাংলা UI)। **বটে যাওয়া লাগবে না — অ্যাপের ভেতরেই ডাউনলোড হয়।**
 
-**[⬇️ APK ডাউনলোড করো (v1.0)](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases/download/v1.0/REDU-Downloader-v1.0.apk)**
+- YouTube লিংক দিলে মান বেছে নামানো যায়: শব্দসহ ভিডিও (সাধারণত ৩৬০p/৭২০p পর্যন্ত), বেশি মান শব্দ ছাড়া, আর গান/অডিও আলাদা।
+- সরাসরি ফাইলের লিংকও নামে। অগ্রগতি % + বাতিল বোতাম, ইতিহাস তালিকা, পেস্ট বোতাম।
+- অন্য অ্যাপ থেকে **Share → REDU Downloader** দিলেও লিংক চলে আসে।
+- ফাইল যাবে **Downloads/REDU Downloader** ফোল্ডারে।
+- ডাউনলোড ইঞ্জিন: ওপেন সোর্স [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) (JitPack)।
+
+**APK:** GitHub Release-এ পাওয়া যাবে — [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) (v1.0)।
 
 - বসানোর সময় ফোন **"unknown sources" / অজানা উৎস** থেকে বসানোর অনুমতি চাইতে পারে — অনুমতি দিলেই বসবে।
 - এটা **debug-signed** APK, **Play Store-এ নেই**।
-- সোর্স: [`android/`](android/) — GitHub Actions (`.github/workflows/build.yml`) প্রতিটি push-এ APK build করে Release-এ তোলে।
+- সোর্স: [`android/`](android/) — GitHub Actions workflow (`.github/workflows/build.yml`) push-এ APK build করে Release-এ তোলে।
+
+সৎ সীমা (অ্যাপ): মূলত **YouTube + সরাসরি ফাইল** চলে, সব সাইট চলবে না। YouTube মাঝে মাঝে বাধা দিতে পারে। 1080p+ সাধারণত শব্দ ছাড়া (আলাদা audio জোড়া লাগে, অ্যাপ mux করে না) — শব্দসহ সর্বোচ্চ মান অ্যাপেই লিখে দেওয়া থাকে। প্রাইভেট ভিডিও নামানো যায় না।
 
 ## কীভাবে ব্যবহার করবে (বাংলা)
 
@@ -61,9 +69,9 @@ GitHub Pages, Netlify, Vercel — যেকোনো স্ট্যাটিক
 
 **REDU Downloader** is a free, open-source, single-file web app (UI in Bengali, phone-first) for downloading video, audio and images.
 
-### Android app (APK)
+### Android app (APK) — native
 
-A real installable Android app (same Bengali UI in a WebView; external links open in the real app/browser, direct file links download via Android's DownloadManager): **[Download APK v1.0](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases/download/v1.0/REDU-Downloader-v1.0.apk)**. It is debug-signed, not on the Play Store, and installing may require allowing "unknown sources". Source is in [`android/`](android/), built by GitHub Actions on every push.
+A real native Android app (Kotlin, Bengali UI) that downloads **inside the app** — no bot needed. Paste a YouTube link and pick quality (progressive video with audio, higher resolutions without audio, or audio-only), or paste a direct file link. Progress %, cancel button, history, paste button, and share-intent support. Files go to **Downloads/REDU Downloader**. Engine: open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). APK on the [Releases](https://github.com/reduyanaraf2005-cloud/redu-downloader/releases) page (v1.0); debug-signed, not on the Play Store, installing may require allowing "unknown sources". Honest limits: mainly YouTube + direct files, YouTube may sometimes block, 1080p+ is usually video-only (no muxing), private videos cannot be downloaded.
 
 ### How to use
 
